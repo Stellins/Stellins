@@ -1,6 +1,6 @@
-# innov8
+# stellin
 
-# innov8
+# stellin
 
 Agricultural escrow platform connecting smallholder farmers, buyers, and financiers through transparent, milestone-based settlement.
 
@@ -27,7 +27,7 @@ environment.
 2. The digest is passed to downstream environments as a workflow input
    (`image_digest`), not a tag.
 3. Each environment pulls by digest, e.g.
-   `ghcr.io/<org>/innov8-backend@sha256:<digest>`.
+   `ghcr.io/<org>/stellin-backend@sha256:<digest>`.
 
 ### Configuration
 
@@ -38,7 +38,7 @@ environment.
 Example (`.env.staging.example`):
 
 ```dotenv
-IMAGE_REPOSITORY=ghcr.io/innov8/innov8-backend
+IMAGE_REPOSITORY=ghcr.io/stellin/stellin-backend
 IMAGE_DIGEST=sha256:0000000000000000000000000000000000000000000000000000000000000000
 ```
 
@@ -202,7 +202,7 @@ The mobile app must not silently fail or queue unsupported work while the device
 
 ## 🤝 Pilot Cooperative Onboarding Guide
 
-This guide walks a regional agricultural cooperative through joining the innov8 pilot program. It covers eligibility, environment setup, wallet setup, funding, support, and graduation. It is documentation only and does not change application, contract, or configuration behavior.
+This guide walks a regional agricultural cooperative through joining the stellin pilot program. It covers eligibility, environment setup, wallet setup, funding, support, and graduation. It is documentation only and does not change application, contract, or configuration behavior.
 
 ### 1. Eligibility
 
@@ -214,7 +214,7 @@ A cooperative is eligible for the pilot when it meets all of the following:
 - Agreement to the platform's 1% settlement fee and the negotiable `Loss_Ratio` model.
 - A named point of contact for support and dispute escalation.
 
-Coordinators should confirm eligibility with the innov8 team before provisioning wallets or funding accounts.
+Coordinators should confirm eligibility with the stellin team before provisioning wallets or funding accounts.
 
 ### 2. Environment
 
@@ -222,8 +222,8 @@ Pilot participants use the standard stack described above. Recommended setup:
 
 - **Frontend:** `frontend/` running against the pilot backend endpoint.
 - **Mobile:** `mobile/` for field coordinators and drivers.
-- **Backend:** managed by the innov8 team; cooperatives do not run their own backend in the pilot.
-- **Contracts:** deployed by the innov8 team on the pilot network; cooperatives do not deploy contracts.
+- **Backend:** managed by the stellin team; cooperatives do not run their own backend in the pilot.
+- **Contracts:** deployed by the stellin team on the pilot network; cooperatives do not deploy contracts.
 
 Copy the relevant `.env.example` files as described in the setup sections above. Never commit `.env` files, seed phrases, or private keys. Report suspected secret exposure per [SECURITY.md](./SECURITY.md).
 
@@ -233,9 +233,9 @@ Copy the relevant `.env.example` files as described in the setup sections above.
 2. Create a dedicated wallet per cooperative entity (not a personal wallet).
 3. Back up the recovery phrase offline and store it in a secure, access-controlled location.
 4. Connect the wallet to the pilot frontend and confirm the public address is displayed correctly.
-5. Register the wallet address with the innov8 pilot coordinator so it can be allowlisted for the pilot.
+5. Register the wallet address with the stellin pilot coordinator so it can be allowlisted for the pilot.
 
-Do not share recovery phrases with anyone, including innov8 staff. Support will never ask for a recovery phrase or private key.
+Do not share recovery phrases with anyone, including stellin staff. Support will never ask for a recovery phrase or private key.
 
 For step-by-step testnet wallet creation, funding, network selection, and reset procedures, see the [Stellar Testnet Pilot Wallet Guide](./docs/stellar-testnet-pilot-wallet.md).
 
@@ -260,13 +260,13 @@ When a dispute is opened, the buyer and seller may submit evidence (for example,
 
 - A mediator must decline any dispute where they have a personal, financial, or family relationship with either party, the driver, or the goods involved.
 - A mediator must not mediate a dispute for a trade they initiated, funded, or are otherwise party to.
-- If a conflict is discovered after review begins, the mediator must stop, disclose the conflict to the innov8 team, and hand the dispute to another mediator.
+- If a conflict is discovered after review begins, the mediator must stop, disclose the conflict to the stellin team, and hand the dispute to another mediator.
 - Mediators must not accept gifts, payments, or favors from either party in exchange for a favorable outcome.
 - Decisions must be based only on the evidence and the agreed `Loss_Ratio`, not on the parties' reputation scores alone.
 
 ### 3. Escalation
 
-Escalate a dispute to the innov8 team when any of the following applies:
+Escalate a dispute to the stellin team when any of the following applies:
 
 - Evidence is missing, contradictory, or cannot be verified against IPFS references.
 - The parties allege fraud, theft, or threats, or the situation appears unsafe.
@@ -287,7 +287,7 @@ When escalating, share only the trade identifier, the dispute state, and the evi
 ### 5. Failure States
 
 - If evidence cannot be loaded, do not guess the outcome; escalate and leave the dispute open.
-- If a settlement transaction fails, do not retry with altered parameters; escalate so the innov8 team can investigate.
+- If a settlement transaction fails, do not retry with altered parameters; escalate so the stellin team can investigate.
 - If a party stops responding, document the attempts and the response window before deciding.
 
 ---

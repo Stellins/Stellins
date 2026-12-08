@@ -38,7 +38,7 @@ jobs:
         with:
           script: |
             const fs = require("node:fs/promises");
-            const marker = "<!-- innov8-bundle-size-report -->";
+            const marker = "<!-- stellin-bundle-size-report -->";
             const report = JSON.parse(await fs.readFile(process.env.REPORT_PATH, "utf8"));
 
             for (const key of ["current", "baseline"]) {

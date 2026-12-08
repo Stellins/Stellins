@@ -14,9 +14,9 @@ Golden Signals dashboard. It adds business-level panels for:
 
 | Panel | Source metric | Meaning |
 |---|---|---|
-| Trades created and settled | `innov8_trades_total{event="created"}` and `event=~"released|refunded"` | Rolling one-hour trade lifecycle event counts |
-| Disputes opened and resolved | `innov8_trades_total{event="disputed"}` and `event="dispute_resolved"` | Rolling one-hour dispute lifecycle event counts |
-| Released payout volume | `innov8_trade_gmv_usdc_cents_sum{outcome="released"}` | Released trade GMV over one hour, converted from USDC cents to USDC |
+| Trades created and settled | `stellin_trades_total{event="created"}` and `event=~"released|refunded"` | Rolling one-hour trade lifecycle event counts |
+| Disputes opened and resolved | `stellin_trades_total{event="disputed"}` and `event="dispute_resolved"` | Rolling one-hour dispute lifecycle event counts |
+| Released payout volume | `stellin_trade_gmv_usdc_cents_sum{outcome="released"}` | Released trade GMV over one hour, converted from USDC cents to USDC |
 
 These are backend OpenTelemetry metrics from
 [`backend/src/lib/metrics.ts`](../backend/src/lib/metrics.ts). The
@@ -114,7 +114,7 @@ before wiring up automated provisioning.
 
 1. Deploy the app with `PROMETHEUS_PORT` set and something scraping it
    (Prometheus server pointed at `/metrics` on that port).
-2. Provision Grafana as above; open the "innov8" folder, "innov8 — Golden
+2. Provision Grafana as above; open the "stellin" folder, "stellin — Golden
    Signals" dashboard.
 3. Confirm the top row (request rate, latency) populates first — those come
    straight from HTTP auto-instrumentation and need no extra setup.

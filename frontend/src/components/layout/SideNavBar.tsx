@@ -159,7 +159,7 @@ export function SideNavBar({
             </svg>
           </span>
           {!collapsed && (
-            <span className="text-text-primary text-lg font-semibold">innov8</span>
+            <span className="text-text-primary text-lg font-semibold">stellin</span>
           )}
         </Link>
         {onClose && (

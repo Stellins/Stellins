@@ -133,7 +133,7 @@ let gaugesRegistered = false;
 export function startDbPoolMetrics(intervalMs = 15_000): () => void {
   if (!gaugesRegistered) {
     gaugesRegistered = true;
-    const meter = metrics.getMeter("innov8-backend");
+    const meter = metrics.getMeter("stellin-backend");
     const observe = (name: string, description: string, unit: string, pick: (s: DbPoolSnapshot) => number | null) =>
       meter.createObservableGauge(name, { description, unit }).addCallback((result) => {
         const value = lastSnapshot ? pick(lastSnapshot) : null;

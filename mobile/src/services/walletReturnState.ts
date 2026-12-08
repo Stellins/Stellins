@@ -12,7 +12,7 @@ import { getNetworkPassphrase } from './signingPreview';
  */
 
 export const WALLET_RETURN_TTL_MS = 15 * 60 * 1000;
-const STORAGE_KEY = 'innov8_pending_wallet_action';
+const STORAGE_KEY = 'stellin_pending_wallet_action';
 
 export interface PendingWalletAction {
   /** Stable name of the step, e.g. `sign-contract-tx`. */

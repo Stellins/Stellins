@@ -33,14 +33,14 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "innov8 — Secure Agricultural Escrow",
+  title: "stellin — Secure Agricultural Escrow",
   description: "Blockchain-powered agricultural trade settlement",
   manifest: "/manifest.json",
   themeColor: "#1a3a1a",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "innov8",
+    title: "stellin",
   },
   other: {
     "mobile-web-app-capable": "yes",

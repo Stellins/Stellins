@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: db-backup-config
-  namespace: innov8
+  namespace: stellin
 data:
   S3_PREFIX: "backups"
 ---
@@ -10,7 +10,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: db-backup-daily
-  namespace: innov8
+  namespace: stellin
 spec:
   schedule: "0 2 * * *"
   concurrencyPolicy: Forbid
@@ -31,7 +31,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: db-backup
-              image: ghcr.io/kingfrankhood/innov8/db-backup:latest
+              image: ghcr.io/kingfrankhood/stellin/db-backup:latest
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
@@ -65,7 +65,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: db-backup-weekly
-  namespace: innov8
+  namespace: stellin
 spec:
   schedule: "0 3 * * 0"
   concurrencyPolicy: Forbid
@@ -86,7 +86,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: db-backup
-              image: ghcr.io/kingfrankhood/innov8/db-backup:latest
+              image: ghcr.io/kingfrankhood/stellin/db-backup:latest
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
@@ -120,7 +120,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: db-backup-monthly
-  namespace: innov8
+  namespace: stellin
 spec:
   schedule: "0 4 1 * *"
   concurrencyPolicy: Forbid
@@ -141,7 +141,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: db-backup
-              image: ghcr.io/kingfrankhood/innov8/db-backup:latest
+              image: ghcr.io/kingfrankhood/stellin/db-backup:latest
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
@@ -172,10 +172,10 @@ spec:
               emptyDir: {}
 ---
 # Secret template — populate with real values via Sealed Secrets / External Secrets
-# kubectl create secret generic db-backup-secret -n innov8 \
+# kubectl create secret generic db-backup-secret -n stellin \
 #   --from-literal=DATABASE_URL=postgresql://... \
 #   --from-literal=GPG_RECIPIENT=<fingerprint> \
-#   --from-literal=S3_BUCKET=innov8-backups \
+#   --from-literal=S3_BUCKET=stellin-backups \
 #   --from-literal=AWS_ACCESS_KEY_ID=... \
 #   --from-literal=AWS_SECRET_ACCESS_KEY=... \
 #   --from-literal=AWS_DEFAULT_REGION=us-east-1

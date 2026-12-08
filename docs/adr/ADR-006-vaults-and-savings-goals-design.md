@@ -2,7 +2,7 @@
 
 **Status**: Accepted  
 **Decision Date**: 2025-10-20  
-**Authors**: Innov8 Architecture Team  
+**Authors**: Stellin Architecture Team  
 
 ---
 

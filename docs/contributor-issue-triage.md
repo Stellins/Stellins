@@ -3,7 +3,7 @@
 This guide explains how an issue moves from "someone opened it" to a
 reproducible, owned, and appropriately prioritised work item — and when it is
 closed as stale, duplicate, or out of scope. It applies to every issue in the
-`Happybello365/innov8` repository, across the contract, backend, frontend,
+`Happybello365/stellin` repository, across the contract, backend, frontend,
 mobile, infrastructure, and documentation stacks.
 
 The machine-readable definitions live in

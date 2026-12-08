@@ -86,7 +86,7 @@ describe("TradesPage — Density Preference Persistence (#493)", () => {
   });
 
   it("loads compact density preference from localStorage on mount", async () => {
-    localStorage.setItem("innov8-trade-list-density", "compact");
+    localStorage.setItem("stellin-trade-list-density", "compact");
 
     render(<TradesPage />);
 
@@ -105,12 +105,12 @@ describe("TradesPage — Density Preference Persistence (#493)", () => {
     fireEvent.click(compactBtn);
 
     expect(compactBtn).toHaveAttribute("aria-pressed", "true");
-    expect(localStorage.getItem("innov8-trade-list-density")).toBe("compact");
+    expect(localStorage.getItem("stellin-trade-list-density")).toBe("compact");
 
     const comfortableBtn = screen.getByTestId("density-comfortable-btn");
     fireEvent.click(comfortableBtn);
 
     expect(comfortableBtn).toHaveAttribute("aria-pressed", "true");
-    expect(localStorage.getItem("innov8-trade-list-density")).toBe("comfortable");
+    expect(localStorage.getItem("stellin-trade-list-density")).toBe("comfortable");
   });
 });

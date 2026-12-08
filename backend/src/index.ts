@@ -227,7 +227,7 @@ async function bootstrap() {
   }
 
   const server = app.listen(port, async () => {
-    appLogger.info({ port }, "innov8 backend listening");
+    appLogger.info({ port }, "stellin backend listening");
 
     try {
       await eventListenerService.start();

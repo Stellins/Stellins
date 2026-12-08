@@ -1143,7 +1143,7 @@ impl EscrowContract {
         if env.storage().instance().has(&DataKey::Initialized) {
             // ================================================================
             // Issue #6 — Replace panic! with typed contract errors
-            // https://github.com/Happybello365/innov8/issues/6
+            // https://github.com/Happybello365/stellin/issues/6
             //
             // PROBLEM: panic!("AlreadyInitialized") is surfaced to clients as
             // a generic host error. The typed Error enum already exists; use it.
@@ -2241,7 +2241,7 @@ impl EscrowContract {
 
         // ================================================================
         // Issue #6 — Replace panic! with typed contract errors
-        // https://github.com/Happybello365/innov8/issues/6
+        // https://github.com/Happybello365/stellin/issues/6
         //
         // PROBLEM: panic!("Unauthorized mediator") is a generic host error.
         //
@@ -2626,7 +2626,7 @@ impl EscrowContract {
         // =====================================================================
         // Issue #11 — [Contract] Expose a version() entrypoint for deploy
         // verification
-        // https://github.com/Happybello365/innov8/issues/11
+        // https://github.com/Happybello365/stellin/issues/11
         //
         // PROBLEM
         // -------
@@ -2923,7 +2923,7 @@ impl EscrowContract {
         } else {
             // ================================================================
             // Issue #6 — Replace panic! with typed contract errors
-            // https://github.com/Happybello365/innov8/issues/6
+            // https://github.com/Happybello365/stellin/issues/6
             //
             // PROBLEM: panic!("Cannot cancel trade in current status") is a
             // generic host error.
@@ -4238,7 +4238,7 @@ impl EscrowContract {
     // records per trade; the cap is readable via get_max_evidence_per_party.
     // =========================================================================
     // Issue #10 — Add a lightweight get_trade_status getter
-    // https://github.com/Happybello365/innov8/issues/10
+    // https://github.com/Happybello365/stellin/issues/10
     //
     // NOTE: get_trade_status is a new READ-ONLY entry point, not a change to
     // submit_evidence. It is documented here because submit_evidence is the
@@ -4438,7 +4438,7 @@ impl EscrowContract {
     ///
     // =========================================================================
     // Issue #7 — Stricter IPFS CID validation in submit_video_proof
-    // https://github.com/Happybello365/innov8/issues/7
+    // https://github.com/Happybello365/stellin/issues/7
     //
     // PROBLEM
     // -------
@@ -4713,7 +4713,7 @@ impl EscrowContract {
         // =====================================================================
         // Issue #9 — [Contract] Return a named ContractMetrics struct from
         // get_contract_metrics
-        // https://github.com/Happybello365/innov8/issues/9
+        // https://github.com/Happybello365/stellin/issues/9
         //
         // PROBLEM
         // -------

@@ -1,6 +1,6 @@
 import { Counter, Histogram, metrics } from "@opentelemetry/api";
 
-const METER_NAME = "innov8-backend";
+const METER_NAME = "stellin-backend";
 
 export type StellarTransactionOutcome =
   | "success"
@@ -356,10 +356,10 @@ export function recordReconciliationSweep(
 //   created → funded → delivered/released → refunded/disputed
 //
 // Naming convention:
-//   innov8_trades_<event>_total  — monotonic counters (cardinality-safe labels)
-//   innov8_trade_time_to_<phase>_ms — histograms for time-between-state durations
-//   innov8_trade_gmv_usdc        — histogram approximating GMV per trade
-//   innov8_dispute_rate_window   — gauge fed by a sliding-window dispute-rate alert helper
+//   stellin_trades_<event>_total  — monotonic counters (cardinality-safe labels)
+//   stellin_trade_time_to_<phase>_ms — histograms for time-between-state durations
+//   stellin_trade_gmv_usdc        — histogram approximating GMV per trade
+//   stellin_dispute_rate_window   — gauge fed by a sliding-window dispute-rate alert helper
 // ---------------------------------------------------------------------------
 
 export type TradeFunnelEvent =
@@ -400,7 +400,7 @@ let tradesFunnelCounter: Counter | undefined;
 
 function getTradesFunnelCounter(): Counter {
   if (!tradesFunnelCounter) {
-    tradesFunnelCounter = getMeter().createCounter("innov8_trades_total", {
+    tradesFunnelCounter = getMeter().createCounter("stellin_trades_total", {
       description:
         "Total trade lifecycle transitions by event type. Use to build funnel: created→funded→released/refunded.",
     });
@@ -422,7 +422,7 @@ let timeToFundHistogram: Histogram | undefined;
 
 function getTimeToFundHistogram(): Histogram {
   if (!timeToFundHistogram) {
-    timeToFundHistogram = getMeter().createHistogram("innov8_trade_time_to_fund_ms", {
+    timeToFundHistogram = getMeter().createHistogram("stellin_trade_time_to_fund_ms", {
       description: "Time from trade creation to escrow funded state, in milliseconds.",
       unit: "ms",
     });
@@ -440,7 +440,7 @@ let timeToReleaseHistogram: Histogram | undefined;
 
 function getTimeToReleaseHistogram(): Histogram {
   if (!timeToReleaseHistogram) {
-    timeToReleaseHistogram = getMeter().createHistogram("innov8_trade_time_to_release_ms", {
+    timeToReleaseHistogram = getMeter().createHistogram("stellin_trade_time_to_release_ms", {
       description:
         "Time from escrow funded to funds released or refunded, in milliseconds. Tracks median settlement speed.",
       unit: "ms",
@@ -467,7 +467,7 @@ let tradeGmvHistogram: Histogram | undefined;
 
 function getTradeGmvHistogram(): Histogram {
   if (!tradeGmvHistogram) {
-    tradeGmvHistogram = getMeter().createHistogram("innov8_trade_gmv_usdc_cents", {
+    tradeGmvHistogram = getMeter().createHistogram("stellin_trade_gmv_usdc_cents", {
       description:
         "Gross merchandise value per completed/released trade in USDC cents (amount * 100). Proxy for revenue scale.",
       unit: "1",
@@ -498,10 +498,10 @@ let disputeAnomalyCounter: Counter | undefined;
 
 function getDisputeAnomalyCounter(): Counter {
   if (!disputeAnomalyCounter) {
-    disputeAnomalyCounter = getMeter().createCounter("innov8_dispute_rate_anomalies_total", {
+    disputeAnomalyCounter = getMeter().createCounter("stellin_dispute_rate_anomalies_total", {
       description:
         "Number of times the rolling dispute-rate window exceeded the anomaly threshold. " +
-        "Pair with innov8_trades_total{event='disputed'} for rate calculation.",
+        "Pair with stellin_trades_total{event='disputed'} for rate calculation.",
     });
   }
   return disputeAnomalyCounter;

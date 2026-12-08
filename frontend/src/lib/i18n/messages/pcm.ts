@@ -28,7 +28,7 @@ const messages = {
     rejectedBody: "You close the Freighter popup. Try again when you ready.",
     rejectedCta: "Try again",
     wrongNetworkTitle: "Wrong network",
-    wrongNetworkBody: "Switch Freighter to {expected} to use innov8.",
+    wrongNetworkBody: "Switch Freighter to {expected} to use stellin.",
     wrongNetworkCta: "Switch to {expected}",
     timeoutTitle: "Freighter no answer",
     timeoutBody: "The extension take too long. Reload and try again.",

@@ -1,4 +1,4 @@
-# Retry Classification Rules — innov8 Backend
+# Retry Classification Rules — stellin Backend
 
 Issue #220 introduces a shared retry wrapper (`src/lib/retry.ts`) with
 exponential backoff + full jitter, explicit error classification, and
@@ -54,7 +54,7 @@ Path payments can involve more than one fee:
 - **Network fee** — a small fixed cost to submit the transaction on-chain.
 - **Path/conversion cost** — the spread taken at each hop as NGN is
   converted toward cNGN. More hops generally means a slightly higher cost.
-- **Platform fee** — any fee innov8 charges for facilitating the payment,
+- **Platform fee** — any fee stellin charges for facilitating the payment,
   shown before you confirm.
 
 All fees are disclosed on the confirmation screen before you approve the

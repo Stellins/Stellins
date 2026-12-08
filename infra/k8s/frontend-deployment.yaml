@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: frontend
-          image: kingfrankhood/innov8-frontend:latest
+          image: kingfrankhood/stellin-frontend:latest
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -36,12 +36,12 @@ spec:
               name: http
           envFrom:
             - configMapRef:
-                name: innov8-config
+                name: stellin-config
           env:
             - name: PINATA_JWT
               valueFrom:
                 secretKeyRef:
-                  name: innov8-secrets
+                  name: stellin-secrets
                   key: PINATA_JWT
           resources:
             requests:

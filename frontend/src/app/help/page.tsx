@@ -9,19 +9,19 @@ export const metadata: Metadata = {
 
 const EXTERNAL_RESOURCES = [
   {
-    href: "https://docs.innov8.finance",
+    href: "https://docs.stellin.finance",
     title: "Documentation",
     description: "Full guides, API reference, and integration tutorials.",
     Icon: BookOpen,
   },
   {
-    href: "https://discord.gg/innov8",
+    href: "https://discord.gg/stellin",
     title: "Community Discord",
     description: "Chat with the community and get help from other traders.",
     Icon: MessageCircle,
   },
   {
-    href: "https://status.innov8.finance",
+    href: "https://status.stellin.finance",
     title: "System Status",
     description: "Check live uptime and incident history.",
     Icon: Zap,
@@ -39,15 +39,15 @@ const EXTERNAL_RESOURCES = [
     Icon: BookOpen,
   },
   {
-    href: "https://github.com/Happybello365/innov8/issues",
+    href: "https://github.com/Happybello365/stellin/issues",
     title: "Report a Bug",
     description: "Open an issue on GitHub",
     Icon: HelpCircle,
   },
   {
-    href: "https://github.com/Happybello365/innov8",
+    href: "https://github.com/Happybello365/stellin",
     title: "Source Code",
-    description: "Innov8 is open-source on GitHub",
+    description: "Stellin is open-source on GitHub",
     Icon: Zap,
   },
 ];

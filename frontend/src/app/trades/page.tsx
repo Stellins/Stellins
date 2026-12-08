@@ -41,7 +41,7 @@ const STATUS_STYLES: Record<string, string> = {
   draft: "text-status-draft bg-surface-1 border border-border-default",
 };
 
-const DENSITY_STORAGE_KEY = "innov8-trade-list-density";
+const DENSITY_STORAGE_KEY = "stellin-trade-list-density";
 const PAGE_SIZE = 100;
 
 function TradesTableSkeleton({ density }: { density: TradeDensity }) {

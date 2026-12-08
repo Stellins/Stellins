@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 
-const STORAGE_KEY = "innov8:locale";
+const STORAGE_KEY = "stellin:locale";
 
 function readStoredLocale(): Locale {
   try {

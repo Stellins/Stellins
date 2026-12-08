@@ -81,7 +81,7 @@ describe('savePendingWalletAction / loadPendingWalletAction', () => {
     ['empty action', JSON.stringify({ action: '', txHash: HASH, savedAt: NOW })],
     ['non-numeric timestamp', JSON.stringify({ action: 'sign-contract-tx', txHash: HASH, savedAt: 'now' })],
   ])('discards corrupt entries (%s)', async (_label, raw) => {
-    const { storage, data } = memoryStorage({ innov8_pending_wallet_action: raw });
+    const { storage, data } = memoryStorage({ stellin_pending_wallet_action: raw });
 
     await expect(loadPendingWalletAction(NOW, storage)).resolves.toBeNull();
     expect(data.size).toBe(0);

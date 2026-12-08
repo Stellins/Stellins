@@ -1,7 +1,7 @@
 # Architecture and Data Flow
 
 This document describes the backend architecture, the main data flows, and the
-service ownership map for the innov8 platform. It is the entry point for
+service ownership map for the stellin platform. It is the entry point for
 contributors and operators who need to understand how the backend is wired
 together and who to contact when something breaks.
 
@@ -71,7 +71,7 @@ orders, and payment records.
 
 ## Path payments (NGN to cNGN)
 
-Innov8 lets buyers pay in NGN while the escrow settles in cNGN. This is done with
+Stellin lets buyers pay in NGN while the escrow settles in cNGN. This is done with
 a Stellar **path payment**, which converts one asset into another during the same
 transaction.
 

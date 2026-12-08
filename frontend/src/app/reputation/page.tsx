@@ -114,7 +114,7 @@ function ReputationEmptyState() {
         <p className="text-text-secondary">
           You haven&apos;t completed any trades yet. Your trust score and
           reputation history are earned through successful trades on the
-          innov8 platform.
+          stellin platform.
         </p>
       </div>
 
@@ -190,7 +190,7 @@ export default function ReputationPage() {
         </div>
         <h1 className="text-2xl font-bold text-text-primary">Connect Wallet</h1>
         <p className="text-text-secondary max-w-md">
-          Please connect your wallet to view your trust score and trading reputation on the innov8 platform.
+          Please connect your wallet to view your trust score and trading reputation on the stellin platform.
         </p>
       </div>
     );
@@ -224,7 +224,7 @@ export default function ReputationPage() {
         </div>
         <h1 className="text-2xl font-bold text-text-primary">No Reputation Data</h1>
         <p className="text-text-secondary max-w-md">
-          Your reputation will be calculated once you start trading on the innov8 platform.
+          Your reputation will be calculated once you start trading on the stellin platform.
         </p>
       </div>
     );
@@ -266,7 +266,7 @@ export default function ReputationPage() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-text-primary mb-2">Reputation</h1>
         <p className="text-text-secondary">
-          Your trading reputation and trust metrics on the innov8 platform
+          Your trading reputation and trust metrics on the stellin platform
         </p>
       </div>
 

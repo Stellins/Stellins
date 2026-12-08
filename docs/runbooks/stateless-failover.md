@@ -20,7 +20,7 @@ dependencies stay reachable while a pod is replaced:
 | Postgres | `DATABASE_URL` (`postgres-statefulset.yaml`) | Single stateful set. A replica loss does not affect it, but connection pools must reconnect on the new pod. |
 | Redis | `REDIS_PASSWORD` (`redis-deployment.yaml`) | Used for rate limits and caching. See [redis-maintenance.md](./redis-maintenance.md) for degraded-mode behavior. |
 | Stellar / Soroban RPC | `STELLAR_RPC_URL` | External. Not covered by this rehearsal; RPC incidents are tracked under [synthetic-probes-policy.md](../synthetic-probes-policy.md). |
-| IPFS (Pinata) | Pinata credentials in `innov8-secrets` | External. Evidence upload fails independently of replica health. |
+| IPFS (Pinata) | Pinata credentials in `stellin-secrets` | External. Evidence upload fails independently of replica health. |
 
 A failover pass therefore means "the stateless tier recovered", not "every
 dependency is healthy". Check the dependencies separately if the probe fails
