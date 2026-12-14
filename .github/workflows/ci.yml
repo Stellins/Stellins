@@ -22,7 +22,7 @@ jobs:
           - stack: frontend
             health_path: /
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate canary configuration
         env:
@@ -90,7 +90,7 @@ jobs:
           - stack: frontend
             image: ghcr.io/${{ github.repository }}/frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate digest promotion configuration
         env:
@@ -161,7 +161,7 @@ jobs:
           - stack: frontend
             image: ghcr.io/${{ github.repository }}/frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate deployment provenance
         env:
